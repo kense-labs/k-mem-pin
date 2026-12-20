@@ -15,5 +15,12 @@ fn main() {
 
     let oob = mem_pin::pin_range(p, 60, 8);
     assert(!oob.ok && oob.rc == 1);
+    assert(mem_pin::pin_diagnostic(99) == "pin table full or invalid unpin id");
+    var pf = mem_pin::PinTable { buf_len: 64, .. };
+    for i in 0..8 {
+        assert(mem_pin::pin_range(pf, i * 4, 4).ok);
+    }
+    let full = mem_pin::pin_range(pf, 40, 4);
+    assert(!full.ok && full.rc == 3);
     print("E2E OK");
 }

@@ -1,6 +1,6 @@
 package {
     name = "mem_pin"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1014 K 固定地址缓冲 (系统互操作 / 内存管理)"
