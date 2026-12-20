@@ -1,6 +1,6 @@
 # k-mem-pin
 
-K1014 · 固定地址缓冲 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1014 · 固定地址缓冲 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 固定地址缓冲管理器，防止重叠或越界固定并拒绝在存在固定计数时迁移缓冲。
 
@@ -11,7 +11,7 @@ K1014 · 固定地址缓冲 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mem_pin;`：
 
 ```sh
-k add kense-labs/k-mem-pin --version "^0.1.0"
+k add kense-labs/k-mem-pin --version "^0.1.1"
 k lock
 k audit
 ```
