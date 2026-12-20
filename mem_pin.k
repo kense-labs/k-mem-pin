@@ -1,7 +1,7 @@
 namespace mem_pin;
 
 import std;
-import .internal.core;
+import .internal.mem_pin_core;
 
 struct PinTable {
     buf_len: i64    = 64,
@@ -31,7 +31,7 @@ fn pin_range(p: PinTable&, offset: i64, len: i64) -> PinResult {
     }
     for i in 0..8 {
         if p.active[i] == 1 {
-            if core::ranges_overlap(offset, len, p.offs[i], p.lens[i]) {
+            if mem_pin_core::ranges_overlap(offset, len, p.offs[i], p.lens[i]) {
                 return PinResult { ok: false, rc: 2, pin_id: -1, active_pins: p.count };
             }
         }

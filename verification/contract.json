@@ -2,7 +2,7 @@
   "scope": "固定地址缓冲管理器，防止重叠或越界固定并拒绝在存在固定计数时迁移缓冲。",
   "domain": "缓冲区上限 64、已有固定段与请求区间共 48 组固定/解固与迁移保护测试。",
   "mutant": [
-    "        if core::ranges_overlap(offset, len, p.offs[i], p.lens[i]) {",
+    "        if mem_pin_core::ranges_overlap(offset, len, p.offs[i], p.lens[i]) {",
     "        if offset == p.offs[i] {"
   ]
 }

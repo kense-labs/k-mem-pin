@@ -1,4 +1,4 @@
-namespace core;
+namespace mem_pin_core;
 
 import std;
 
