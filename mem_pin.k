@@ -18,14 +18,14 @@ struct PinResult {
     active_pins: i64  = 0,
 }
 
-fn pin_diagnostic(rc: i64) -> const u8[:] {
+inline fn pin_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "pin range out of bounds"; }
     if rc == 2 { return "pin range overlaps existing pinned region"; }
     return "pin table full or invalid unpin id";
 }
 
-fn pin_range(p: PinTable&, offset: i64, len: i64) -> PinResult {
+inline fn pin_range(p: PinTable&, offset: i64, len: i64) -> PinResult {
     if offset < 0 || len <= 0 || offset + len > p.buf_len {
         return PinResult { ok: false, rc: 1, pin_id: -1, active_pins: p.count };
     }
@@ -48,6 +48,6 @@ fn pin_range(p: PinTable&, offset: i64, len: i64) -> PinResult {
     return PinResult { ok: false, rc: 3, pin_id: -1, active_pins: p.count };
 }
 
-fn can_relocate(p: const PinTable&) -> bool {
+inline fn can_relocate(p: const PinTable&) -> bool {
     return p.count == 0;
 }
